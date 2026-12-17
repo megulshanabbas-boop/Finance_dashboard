@@ -1,4 +1,5 @@
 <h1>Welcome, {{ request.user.username }}!</h1>
+<p><a href="{% url 'transaction_list' %}">My Transactions</a></p>
 <form method="post" action="{% url 'logout' %}">
   {% csrf_token %}
   <button type="submit">Logout</button>
