@@ -14,4 +14,5 @@ urlpatterns = [
     path('budgets/', views.budget_list, name='budget_list'),
     path('budgets/add/', views.budget_add, name='budget_add'),
     path('budgets/<int:pk>/delete/', views.budget_delete, name='budget_delete'),
+    path('api/dashboard/', views.dashboard_api, name='dashboard_api'),
 ]

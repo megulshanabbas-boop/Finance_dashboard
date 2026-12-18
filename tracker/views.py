@@ -4,6 +4,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
+from django.http import JsonResponse
 from .models import Transaction, Category, Budget
 from .forms import TransactionForm, BudgetForm
 
@@ -23,9 +24,76 @@ def register(request):
     return render(request, 'tracker/register.html', {'form': form})
 
 
+MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+
+def _month_year(request):
+    today = date.today()
+    try:
+        month = int(request.GET.get('month', today.month))
+        year = int(request.GET.get('year', today.year))
+    except ValueError:
+        return today.month, today.year
+    if not 1 <= month <= 12:
+        month = today.month
+    return month, year
+
+
+def build_dashboard_data(user, month, year):
+    month_qs = Transaction.objects.filter(user=user, date__month=month, date__year=year)
+    income = month_qs.filter(transaction_type='income').aggregate(t=Sum('amount'))['t'] or 0
+    expenses = month_qs.filter(transaction_type='expense').aggregate(t=Sum('amount'))['t'] or 0
+
+    by_category = (month_qs.filter(transaction_type='expense')
+                   .values('category__name')
+                   .annotate(total=Sum('amount'))
+                   .order_by('-total'))
+
+    rows = (Transaction.objects.filter(user=user, date__year=year)
+            .values('date__month', 'transaction_type')
+            .annotate(total=Sum('amount')))
+    trend = {m: {'income': 0.0, 'expense': 0.0} for m in range(1, 13)}
+    for r in rows:
+        trend[r['date__month']][r['transaction_type']] = float(r['total'])
+
+    alerts = []
+    for b in Budget.objects.filter(user=user, month=month, year=year):
+        spent = month_qs.filter(transaction_type='expense', category=b.category) \
+                        .aggregate(t=Sum('amount'))['t'] or 0
+        percent = round(spent / b.monthly_limit * 100)
+        if percent >= 80:
+            alerts.append({
+                'category': b.category.name,
+                'percent': percent,
+                'status': 'over' if percent >= 100 else 'warning',
+            })
+
+    return {
+        'income': float(income),
+        'expenses': float(expenses),
+        'balance': float(income - expenses),
+        'category_labels': [c['category__name'] for c in by_category],
+        'category_totals': [float(c['total']) for c in by_category],
+        'trend_labels': MONTH_LABELS,
+        'trend_income': [trend[m]['income'] for m in range(1, 13)],
+        'trend_expense': [trend[m]['expense'] for m in range(1, 13)],
+        'alerts': alerts,
+    }
+
+
 @login_required
 def dashboard(request):
-    return render(request, 'tracker/dashboard.html')
+    month, year = _month_year(request)
+    data = build_dashboard_data(request.user, month, year)
+    return render(request, 'tracker/dashboard.html',
+                  {'data': data, 'month': month, 'year': year})
+
+
+@login_required
+def dashboard_api(request):
+    month, year = _month_year(request)
+    return JsonResponse(build_dashboard_data(request.user, month, year))
 @login_required
 def transaction_list(request):
     transactions = Transaction.objects.filter(user=request.user).order_by('-date')

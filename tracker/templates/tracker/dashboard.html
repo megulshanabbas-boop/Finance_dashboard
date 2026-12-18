@@ -1,7 +1,70 @@
 <h1>Welcome, {{ request.user.username }}!</h1>
-<p><a href="{% url 'transaction_list' %}">My Transactions</a></p>
-<p><a href="{% url 'budget_list' %}">My Budgets</a></p>
+<p>
+  <a href="{% url 'transaction_list' %}">My Transactions</a> |
+  <a href="{% url 'budget_list' %}">My Budgets</a>
+</p>
 <form method="post" action="{% url 'logout' %}">
   {% csrf_token %}
   <button type="submit">Logout</button>
-</form> 
+</form>
+
+<hr>
+<form method="get">
+  Month: <input type="number" name="month" min="1" max="12" value="{{ month }}">
+  Year: <input type="number" name="year" value="{{ year }}">
+  <button type="submit">Show</button>
+</form>
+
+<h3>Summary for {{ month }}/{{ year }}</h3>
+<p>
+  <b>Total income:</b> {{ data.income }} &nbsp;|&nbsp;
+  <b>Total expenses:</b> {{ data.expenses }} &nbsp;|&nbsp;
+  <b>Balance:</b> {{ data.balance }}
+</p>
+
+{% if data.alerts %}
+<h3>Budget alerts</h3>
+<ul>
+  {% for a in data.alerts %}
+  <li>
+    {% if a.status == 'over' %}<b style="color:red;">Over budget:</b>
+    {% else %}<b style="color:orange;">Warning:</b>{% endif %}
+    {{ a.category }} ({{ a.percent }}% used)
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<div style="max-width:380px;"><h4>Spending by category</h4><canvas id="pieChart"></canvas></div>
+<div style="max-width:520px;"><h4>Income vs Expenses</h4><canvas id="barChart"></canvas></div>
+<div style="max-width:720px;"><h4>Monthly trend ({{ year }})</h4><canvas id="lineChart"></canvas></div>
+
+{{ data|json_script:"dashboard-data" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const d = JSON.parse(document.getElementById('dashboard-data').textContent);
+
+  new Chart(document.getElementById('pieChart'), {
+    type: 'pie',
+    data: { labels: d.category_labels, datasets: [{ data: d.category_totals }] }
+  });
+
+  new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Income', 'Expenses'],
+      datasets: [{ label: 'Amount', data: [d.income, d.expenses] }]
+    }
+  });
+
+  new Chart(document.getElementById('lineChart'), {
+    type: 'line',
+    data: {
+      labels: d.trend_labels,
+      datasets: [
+        { label: 'Income', data: d.trend_income },
+        { label: 'Expenses', data: d.trend_expense }
+      ]
+    }
+  });
+</script>
