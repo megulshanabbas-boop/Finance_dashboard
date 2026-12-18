@@ -16,4 +16,5 @@ urlpatterns = [
     path('budgets/<int:pk>/delete/', views.budget_delete, name='budget_delete'),
     path('api/dashboard/', views.dashboard_api, name='dashboard_api'),
     path('transactions/export/', views.transactions_export, name='transactions_export'),
+    path('report/', views.monthly_report, name='monthly_report'),
 ]

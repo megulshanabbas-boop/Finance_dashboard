@@ -2,6 +2,7 @@
 <p>
   <a href="{% url 'transaction_list' %}">My Transactions</a> |
   <a href="{% url 'budget_list' %}">My Budgets</a>
+  <a href="{% url 'monthly_report' %}?month={{ month }}&year={{ year }}">Monthly Report</a>
 </p>
 <form method="post" action="{% url 'logout' %}">
   {% csrf_token %}

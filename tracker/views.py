@@ -231,3 +231,15 @@ def transactions_export(request):
     for t in _filtered_transactions(request):
         writer.writerow([t.date, t.transaction_type, t.category.name, t.amount, t.description])
     return response
+@login_required
+def monthly_report(request):
+    month, year = _month_year(request)
+    data = build_dashboard_data(request.user, month, year)
+    transactions = (Transaction.objects
+                    .filter(user=request.user, date__month=month, date__year=year)
+                    .select_related('category').order_by('date'))
+    categories = list(zip(data['category_labels'], data['category_totals']))
+    return render(request, 'tracker/report.html', {
+        'data': data, 'month': month, 'year': year,
+        'transactions': transactions, 'categories': categories,
+    })

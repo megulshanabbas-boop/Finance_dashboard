@@ -1,0 +1,58 @@
+<style>
+  @media print { .no-print { display: none; } }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #333; padding: 6px 10px; }
+</style>
+
+<div class="no-print">
+  <a href="{% url 'dashboard' %}">Dashboard</a> |
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <form method="get" style="display:inline;">
+    Month: <input type="number" name="month" min="1" max="12" value="{{ month }}">
+    Year: <input type="number" name="year" value="{{ year }}">
+    <button type="submit">Show</button>
+  </form>
+</div>
+
+<h1>Monthly Report: {{ month }}/{{ year }}</h1>
+<p>User: {{ request.user.username }}</p>
+
+<h3>Summary</h3>
+<table>
+  <tr><td>Total income</td><td>{{ data.income }}</td></tr>
+  <tr><td>Total expenses</td><td>{{ data.expenses }}</td></tr>
+  <tr><td><b>Balance</b></td><td><b>{{ data.balance }}</b></td></tr>
+</table>
+
+<h3>Spending by category</h3>
+<table>
+  <tr><th>Category</th><th>Total</th></tr>
+  {% for name, total in categories %}
+  <tr><td>{{ name }}</td><td>{{ total }}</td></tr>
+  {% empty %}
+  <tr><td colspan="2">No expenses this month.</td></tr>
+  {% endfor %}
+</table>
+
+{% if data.alerts %}
+<h3>Budget alerts</h3>
+<ul>
+  {% for a in data.alerts %}
+  <li>{{ a.category }}: {{ a.percent }}% used
+    ({% if a.status == 'over' %}over budget{% else %}warning{% endif %})</li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<h3>All transactions</h3>
+<table>
+  <tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Description</th></tr>
+  {% for t in transactions %}
+  <tr>
+    <td>{{ t.date }}</td><td>{{ t.get_transaction_type_display }}</td>
+    <td>{{ t.category }}</td><td>{{ t.amount }}</td><td>{{ t.description }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5">No transactions this month.</td></tr>
+  {% endfor %}
+</table>
