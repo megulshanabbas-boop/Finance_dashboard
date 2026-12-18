@@ -1,0 +1,7 @@
+<h2>Delete Transaction</h2>
+<p>Are you sure you want to delete "{{ transaction.description }}" ({{ transaction.amount }})?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Yes, delete</button>
+</form>
+<p><a href="{% url 'transaction_list' %}">Cancel</a></p>

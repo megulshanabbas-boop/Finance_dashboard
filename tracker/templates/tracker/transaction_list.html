@@ -1,7 +1,7 @@
 <h2>My Transactions</h2>
 <p><a href="{% url 'transaction_add' %}">+ Add transaction</a> | <a href="{% url 'dashboard' %}">Dashboard</a></p>
 <table border="1" cellpadding="6">
-  <tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Description</th></tr>
+  <tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Description</th><th>Actions<th></tr>
   {% for t in transactions %}
   <tr>
     <td>{{ t.date }}</td>
@@ -9,8 +9,12 @@
     <td>{{ t.category }}</td>
     <td>{{ t.amount }}</td>
     <td>{{ t.description }}</td>
+    <td>
+      <a href="{% url 'transaction_edit' t.pk %}">Edit</a> |
+      <a href="{% url 'transaction_delete' t.pk %}">Delete</a>
+    </td>
   </tr>
   {% empty %}
-  <tr><td colspan="5">No transactions yet.</td></tr>
+  <tr><td colspan="6">No transactions yet.</td></tr>
   {% endfor %}
 </table>
