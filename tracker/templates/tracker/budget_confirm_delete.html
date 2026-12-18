@@ -1,0 +1,7 @@
+<h2>Delete Budget</h2>
+<p>Delete the {{ budget.category }} budget for {{ budget.month }}/{{ budget.year }}?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Yes, delete</button>
+</form>
+<p><a href="{% url 'budget_list' %}">Cancel</a></p>
