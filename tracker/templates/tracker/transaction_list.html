@@ -1,5 +1,26 @@
 <h2>My Transactions</h2>
 <p><a href="{% url 'transaction_add' %}">+ Add transaction</a> | <a href="{% url 'dashboard' %}">Dashboard</a></p>
+<form method="get">
+  Search: <input type="text" name="q" value="{{ request.GET.q }}" placeholder="description or category">
+  Type:
+  <select name="type">
+    <option value="">All</option>
+    <option value="income" {% if request.GET.type == 'income' %}selected{% endif %}>Income</option>
+    <option value="expense" {% if request.GET.type == 'expense' %}selected{% endif %}>Expense</option>
+  </select>
+  Category:
+  <select name="category">
+    <option value="">All</option>
+    {% for c in categories %}
+    <option value="{{ c.pk }}" {% if request.GET.category == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+    {% endfor %}
+  </select>
+  From: <input type="date" name="start" value="{{ request.GET.start }}">
+  To: <input type="date" name="end" value="{{ request.GET.end }}">
+  <button type="submit">Filter</button>
+  <a href="{% url 'transaction_list' %}">Reset</a>
+</form>
+<p><a href="{% url 'transactions_export' %}?{{ request.GET.urlencode }}">Download CSV</a></p>
 <table border="1" cellpadding="6">
   <tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Description</th><th>Actions<th></tr>
   {% for t in transactions %}

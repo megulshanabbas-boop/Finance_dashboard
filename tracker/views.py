@@ -1,10 +1,12 @@
+import csv
 from datetime import date
-from django.db.models import Sum
+from django.db.models import Sum, Q
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponse
+from django.utils.dateparse import parse_date
 from .models import Transaction, Category, Budget
 from .forms import TransactionForm, BudgetForm
 
@@ -99,7 +101,6 @@ def transaction_list(request):
     transactions = Transaction.objects.filter(user=request.user).order_by('-date')
     return render(request, 'tracker/transaction_list.html', {'transactions': transactions})
 
-
 @login_required
 def transaction_add(request):
     if request.method == 'POST':
@@ -184,3 +185,49 @@ def budget_delete(request, pk):
         budget.delete()
         return redirect('budget_list')
     return render(request, 'tracker/budget_confirm_delete.html', {'budget': budget})
+def _safe_date(value):
+    try:
+        return parse_date(value) if value else None
+    except ValueError:
+        return None
+
+
+def _filtered_transactions(request):
+    qs = (Transaction.objects.filter(user=request.user)
+          .select_related('category').order_by('-date'))
+    q = request.GET.get('q', '').strip()
+    category = request.GET.get('category', '')
+    ttype = request.GET.get('type', '')
+    start = _safe_date(request.GET.get('start'))
+    end = _safe_date(request.GET.get('end'))
+
+    if q:
+        qs = qs.filter(Q(description__icontains=q) | Q(category__name__icontains=q))
+    if category.isdigit():
+        qs = qs.filter(category_id=int(category))
+    if ttype in ('income', 'expense'):
+        qs = qs.filter(transaction_type=ttype)
+    if start:
+        qs = qs.filter(date__gte=start)
+    if end:
+        qs = qs.filter(date__lte=end)
+    return qs
+
+
+@login_required
+def transaction_list(request):
+    return render(request, 'tracker/transaction_list.html', {
+        'transactions': _filtered_transactions(request),
+        'categories': Category.objects.filter(user=request.user),
+    })
+
+
+@login_required
+def transactions_export(request):
+    response = HttpResponse(content_type='text/csv')
+    response['Content-Disposition'] = 'attachment; filename="transactions.csv"'
+    writer = csv.writer(response)
+    writer.writerow(['Date', 'Type', 'Category', 'Amount', 'Description'])
+    for t in _filtered_transactions(request):
+        writer.writerow([t.date, t.transaction_type, t.category.name, t.amount, t.description])
+    return response
