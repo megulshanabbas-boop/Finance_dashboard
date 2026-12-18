@@ -1,7 +1,21 @@
-<h2>Register</h2>
-<form method="post">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Create account</button>
-</form>
-<p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+{% extends 'tracker/base.html' %}
+
+{% block content %}
+<div class="container">
+    <form method="post">
+        {% csrf_token %}
+        <h2>Register</h2>
+        
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+        
+        {{ form.as_p }}
+        
+        <button type="submit">Register</button>
+        <p><a href="/accounts/login/">Already have account? Login here</a></p>
+    </form>
+</div>
+{% endblock %}

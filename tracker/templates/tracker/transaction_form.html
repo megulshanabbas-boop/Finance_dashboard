@@ -1,7 +1,27 @@
-<h2>Add Transaction</h2>
+{% extends 'tracker/base.html' %}
+
+{% block content %}
 <form method="post">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Save</button>
+    {% csrf_token %}
+    <h2>{% if form.instance.id %}Edit{% else %}Add{% endif %} Transaction</h2>
+    
+    <label>Date:</label>
+    {{ form.date }}
+    
+    <label>Description:</label>
+    {{ form.description }}
+    
+    <label>Amount:</label>
+    {{ form.amount }}
+    
+    <label>Category:</label>
+    {{ form.category }}
+    
+    <label>Type:</label>
+    {{ form.transaction_type }}
+    
+    <button type="submit">Save</button>
+    <a href="{% url 'transaction_list' %}">Cancel</a>
 </form>
-<p><a href="{% url 'transaction_list' %}">Back to list</a></p>
+
+{% endblock %}

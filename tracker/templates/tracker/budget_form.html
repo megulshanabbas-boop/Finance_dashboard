@@ -1,7 +1,18 @@
-<h2>Add Budget</h2>
+{% extends 'tracker/base.html' %}
+
+{% block content %}
 <form method="post">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Save</button>
+    {% csrf_token %}
+    <h2>{% if form.instance.id %}Edit{% else %}Add{% endif %} Budget</h2>
+    
+    <label>Category:</label>
+    {{ form.category }}
+    
+    <label>Limit:</label>
+    {{ form.limit }}
+    
+    <button type="submit">Save</button>
+    <a href="{% url 'budget_list' %}">Cancel</a>
 </form>
-<p><a href="{% url 'budget_list' %}">Back to budgets</a></p>
+
+{% endblock %}
