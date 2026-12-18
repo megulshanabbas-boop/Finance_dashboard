@@ -1,0 +1,267 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$YgfQdX5bVS93jcUHJA5FyY$RjU6+sN96HP4Hiaq6E0rUs0qBF6tgzJlvSJAJku4euY=",
+    "last_login": "2026-12-18T11:21:25Z",
+    "is_superuser": true,
+    "username": "FizaUmar",
+    "first_name": "Fiza",
+    "last_name": "Umar",
+    "email": "umarfiza97@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-18T11:15:17Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$3Wc4F9KAnbZVLJPUbdkjIb$csQLelT7qSBCuyM4IuKAgm7vbTcl3syxK1j741ys/Qc=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "GulshanAbbass",
+    "first_name": "Gulshan",
+    "last_name": "Abbass",
+    "email": "gulshanshehzadi12@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-18T11:39:26Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$KYhLtorm8RR4e1QLHvU23p$6pAXOaEqfzOXaTGvBSW2fCIJJEvmNJVbZwDs0lREeDE=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "BismaZahid",
+    "first_name": "Bisma",
+    "last_name": "Zahid",
+    "email": "zahidbisma89@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-18T11:41:50Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$lTZQmoKSdKJTUq28dYts7n$Y02u9p50BNAFyn457ZMeAGS6O2kqfdsvY+fX7GXlVyI=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "ZainabAmin",
+    "first_name": "Zainab",
+    "last_name": "Amin",
+    "email": "zainabamin676@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-18T11:43:07Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$Yo9iKsIO6R1hdyQ6204fhq$FMweJc/aWdpgHyQdwvL5rxaiqfraMEu3gq9ZGfkg+04=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "BismaEjaz",
+    "first_name": "Bisma",
+    "last_name": "Ejaz",
+    "email": "bismaejaz555@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-18T11:44:07Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "tracker.category",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "name": "Food"
+  }
+},
+{
+  "model": "tracker.category",
+  "pk": 2,
+  "fields": {
+    "user": 1,
+    "name": "Salary"
+  }
+},
+{
+  "model": "tracker.category",
+  "pk": 3,
+  "fields": {
+    "user": 5,
+    "name": "Transport"
+  }
+},
+{
+  "model": "tracker.category",
+  "pk": 4,
+  "fields": {
+    "user": 3,
+    "name": "Shopping"
+  }
+},
+{
+  "model": "tracker.category",
+  "pk": 5,
+  "fields": {
+    "user": 2,
+    "name": "Bills"
+  }
+},
+{
+  "model": "tracker.category",
+  "pk": 6,
+  "fields": {
+    "user": 4,
+    "name": "Freelance"
+  }
+},
+{
+  "model": "tracker.transaction",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "category": 1,
+    "transaction_type": "expense",
+    "amount": "1000.00",
+    "date": "2026-12-17",
+    "description": ""
+  }
+},
+{
+  "model": "tracker.transaction",
+  "pk": 2,
+  "fields": {
+    "user": 5,
+    "category": 3,
+    "transaction_type": "expense",
+    "amount": "5000.00",
+    "date": "2026-12-31",
+    "description": "monthly"
+  }
+},
+{
+  "model": "tracker.transaction",
+  "pk": 3,
+  "fields": {
+    "user": 3,
+    "category": 4,
+    "transaction_type": "expense",
+    "amount": "10000.00",
+    "date": "2026-12-01",
+    "description": "monthly"
+  }
+},
+{
+  "model": "tracker.transaction",
+  "pk": 4,
+  "fields": {
+    "user": 2,
+    "category": 5,
+    "transaction_type": "expense",
+    "amount": "5000.00",
+    "date": "2026-12-24",
+    "description": "monthly"
+  }
+},
+{
+  "model": "tracker.transaction",
+  "pk": 5,
+  "fields": {
+    "user": 4,
+    "category": 6,
+    "transaction_type": "income",
+    "amount": "200000.00",
+    "date": "2026-12-10",
+    "description": "monthly"
+  }
+},
+{
+  "model": "tracker.transaction",
+  "pk": 6,
+  "fields": {
+    "user": 1,
+    "category": 2,
+    "transaction_type": "income",
+    "amount": "100000.00",
+    "date": "2026-12-08",
+    "description": "yearly"
+  }
+},
+{
+  "model": "tracker.budget",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "category": 1,
+    "month": 12,
+    "year": 2026,
+    "monthly_limit": "7000.00"
+  }
+},
+{
+  "model": "tracker.budget",
+  "pk": 2,
+  "fields": {
+    "user": 5,
+    "category": 3,
+    "month": 12,
+    "year": 2026,
+    "monthly_limit": "4000.00"
+  }
+},
+{
+  "model": "tracker.budget",
+  "pk": 3,
+  "fields": {
+    "user": 3,
+    "category": 4,
+    "month": 12,
+    "year": 2026,
+    "monthly_limit": "20000.00"
+  }
+},
+{
+  "model": "tracker.budget",
+  "pk": 4,
+  "fields": {
+    "user": 2,
+    "category": 5,
+    "month": 12,
+    "year": 2026,
+    "monthly_limit": "5000.00"
+  }
+},
+{
+  "model": "tracker.budget",
+  "pk": 5,
+  "fields": {
+    "user": 4,
+    "category": 6,
+    "month": 12,
+    "year": 2026,
+    "monthly_limit": "200000.00"
+  }
+}
+]
