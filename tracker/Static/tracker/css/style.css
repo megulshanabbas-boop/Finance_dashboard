@@ -253,3 +253,17 @@ table tr:hover {
         flex-direction: column;
     }
 }
+.errorlist {
+  list-style: none;
+  padding-left: 0;
+  margin: 8px 0;
+}
+.errorlist li {
+  color: #d93025;
+  background: #fdecea;
+  border-left: 4px solid #d93025;
+  padding: 6px 10px;
+  margin: 6px 0;
+  border-radius: 4px;
+  font-weight: 500;
+}
