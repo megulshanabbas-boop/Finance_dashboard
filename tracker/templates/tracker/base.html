@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'tracker/css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>💰 Finance Dashboard</h1>
+            <ul>
+                <li><a href="/">Dashboard</a></li>
+                <li><a href="/transactions/">Transactions</a></li>
+                <li><a href="/budgets/">Budgets</a></li>
+                <li><a href="/accounts/logout/">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <script src="{% static 'tracker/js/script.js' %}"></script>
+</body>
+</html>

@@ -1,12 +1,10 @@
-<h2>My Budgets</h2>
-<p><a href="{% url 'budget_add' %}">+ Add budget</a> | <a href="{% url 'dashboard' %}">Dashboard</a></p>
+{% extends 'tracker/base.html' %}
 
-<form method="get">
-  Month: <input type="number" name="month" min="1" max="12" value="{{ month }}">
-  Year: <input type="number" name="year" value="{{ year }}">
-  <button type="submit">Show</button>
-</form>
+{% block content %}
+<h2>Budgets</h2>
+<a href="{% url 'budget_create' %}" class="btn btn-primary">➕ Add Budget</a>
 
+<<<<<<< HEAD
 <table border="1" cellpadding="6">
   <tr><th>Category</th><th>Limit</th><th>Spent</th><th>Remaining</th><th>Progress</th><th>Status</th><th>Actions</th></tr>
   {% for r in rows %}
@@ -27,3 +25,42 @@
   <tr><td colspan="7">No budgets for this month.</td></tr>
   {% endfor %}
 </table>
+=======
+<table>
+    <thead>
+        <tr>
+            <th>Category</th>
+            <th>Limit</th>
+            <th>Spent</th>
+            <th>Remaining</th>
+            <th>Progress</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for budget in object_list %}
+        <tr>
+            <td>{{ budget.category }}</td>
+            <td>${{ budget.limit }}</td>
+            <td>${{ budget.spent|default:0 }}</td>
+            <td>${{ budget.remaining|default:0 }}</td>
+            <td>
+                <div class="progress-bar">
+                    <div style="width: {{ budget.percent|default:0 }}%;"></div>
+                </div>
+            </td>
+            <td>
+                <a href="{% url 'budget_update' budget.id %}">Edit</a> |
+                <a href="{% url 'budget_delete' budget.id %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No budgets found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+>>>>>>> 6988697a44b99a8d024b1749c0347586bb1e8e2d
