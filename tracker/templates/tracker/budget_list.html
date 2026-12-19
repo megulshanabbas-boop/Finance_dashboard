@@ -2,9 +2,7 @@
 
 {% block content %}
 <h2>Budgets</h2>
-<a href="{% url 'budget_create' %}" class="btn btn-primary">➕ Add Budget</a>
-
-<<<<<<< HEAD
+<a href="{% url 'budget_add' %}" class="btn btn-primary">+ Add Budget</a>
 <table border="1" cellpadding="6">
   <tr><th>Category</th><th>Limit</th><th>Spent</th><th>Remaining</th><th>Progress</th><th>Status</th><th>Actions</th></tr>
   {% for r in rows %}
@@ -25,7 +23,6 @@
   <tr><td colspan="7">No budgets for this month.</td></tr>
   {% endfor %}
 </table>
-=======
 <table>
     <thead>
         <tr>
@@ -63,4 +60,3 @@
 </table>
 
 {% endblock %}
->>>>>>> 6988697a44b99a8d024b1749c0347586bb1e8e2d
