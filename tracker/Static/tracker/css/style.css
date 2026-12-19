@@ -267,3 +267,12 @@ table tr:hover {
   border-radius: 4px;
   font-weight: 500;
 }
+.navbar form button {
+  background: transparent !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  font: inherit;
+  cursor: pointer;
+}

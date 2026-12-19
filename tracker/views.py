@@ -102,7 +102,10 @@ def dashboard_api(request):
 @login_required
 def transaction_list(request):
     transactions = Transaction.objects.filter(user=request.user).order_by('-date')
-    return render(request, 'tracker/transaction_list.html', {'transactions': transactions})
+    return render(request, 'tracker/transaction_list.html', {
+            'transactions': _filtered_transactions(request),
+            'categories': Category.objects.filter(user=request.user),
+        })
 
 @login_required
 def transaction_add(request):
@@ -215,15 +218,6 @@ def _filtered_transactions(request):
     if end:
         qs = qs.filter(date__lte=end)
     return qs
-
-
-@login_required
-def transaction_list(request):
-    return render(request, 'tracker/transaction_list.html', {
-        'transactions': _filtered_transactions(request),
-        'categories': Category.objects.filter(user=request.user),
-    })
-
 
 @login_required
 def transactions_export(request):

@@ -3,6 +3,25 @@
 {% block content %}
 <h2>Transactions</h2>
 <a href="{% url 'transaction_add' %}" class="btn btn-primary">+ Add Transaction</a>
+<form method="get" style="margin:15px 0;">
+  <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Search description or category">
+  <select name="type">
+    <option value="">All types</option>
+    <option value="income" {% if request.GET.type == 'income' %}selected{% endif %}>Income</option>
+    <option value="expense" {% if request.GET.type == 'expense' %}selected{% endif %}>Expense</option>
+  </select>
+  <select name="category">
+    <option value="">All categories</option>
+    {% for c in categories %}
+    <option value="{{ c.pk }}" {% if request.GET.category == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+    {% endfor %}
+  </select>
+  From <input type="date" name="start" value="{{ request.GET.start }}">
+  To <input type="date" name="end" value="{{ request.GET.end }}">
+  <button type="submit">Filter</button>
+  <a href="{% url 'transaction_list' %}">Reset</a>
+  <a href="{% url 'transactions_export' %}?{{ request.GET.urlencode }}">Download CSV</a>
+</form>
 
 <table>
     <thead>
@@ -16,23 +35,21 @@
         </tr>
     </thead>
     <tbody>
-        {% for transaction in object_list %}
-        <tr>
-            <td>{{ transaction.date }}</td>
-            <td>{{ transaction.description }}</td>
-            <td>${{ transaction.amount }}</td>
-            <td>{{ transaction.category }}</td>
-            <td>{{ transaction.transaction_type }}</td>
-            <td>
-                <a href="{% url 'transaction_update' transaction.id %}">Edit</a> |
-                <a href="{% url 'transaction_delete' transaction.id %}">Delete</a>
-            </td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="6">No transactions found.</td>
-        </tr>
-        {% endfor %}
+        {% for t in transactions %}
+<tr>
+  <td>{{ t.date }}</td>
+  <td>{{ t.description }}</td>
+  <td>{{ t.amount }}</td>
+  <td>{{ t.category }}</td>
+  <td>{{ t.get_transaction_type_display }}</td>
+  <td>
+    <a href="{% url 'transaction_edit' t.pk %}">Edit</a> |
+    <a href="{% url 'transaction_delete' t.pk %}">Delete</a>
+  </td>
+</tr>
+{% empty %}
+<tr><td colspan="6">No transactions yet.</td></tr>
+{% endfor %}
     </tbody>
 </table>
 
