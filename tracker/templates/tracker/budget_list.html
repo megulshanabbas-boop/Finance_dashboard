@@ -21,7 +21,7 @@
       {% elif r.status == 'warning' %}<b style="color:orange;">Warning: 80% used</b>
       {% else %}<span style="color:green;">OK</span>{% endif %}
     </td>
-    <td><a href="{% url 'budget_delete' r.budget.pk %}">Delete</a></td>
+    <td><a href="{% url 'budget_delete' r.budget.pk %}">Delete</a><a href="{% url 'budget_edit' r.budget.pk %}">Edit</a> |</td>
   </tr>
   {% empty %}
   <tr><td colspan="7">No budgets for this month.</td></tr>

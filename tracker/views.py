@@ -243,3 +243,14 @@ def monthly_report(request):
         'data': data, 'month': month, 'year': year,
         'transactions': transactions, 'categories': categories,
     })
+@login_required
+def budget_edit(request, pk):
+    budget = get_object_or_404(Budget, pk=pk, user=request.user)
+    if request.method == 'POST':
+        form = BudgetForm(request.POST, instance=budget, user=request.user)
+        if form.is_valid():
+            form.save()
+            return redirect('budget_list')
+    else:
+        form = BudgetForm(instance=budget, user=request.user)
+    return render(request, 'tracker/budget_form.html', {'form': form})

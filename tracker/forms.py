@@ -29,8 +29,9 @@ class BudgetForm(forms.ModelForm):
         month = cleaned.get('month')
         year = cleaned.get('year')
         if category and month and year:
-            if Budget.objects.filter(user=self.instance.user, category=category,
-                                     month=month, year=year).exists():
+            if (Budget.objects
+                    .filter(user=self.instance.user, category=category, month=month, year=year)
+                    .exclude(pk=self.instance.pk).exists()):
                 raise forms.ValidationError(
                     'A budget for this category and month already exists.')
         return cleaned
