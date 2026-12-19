@@ -1,17 +1,4 @@
-<<<<<<< HEAD
-<h1>Welcome, {{ request.user.username }}!</h1>
-<p>
-  <a href="{% url 'transaction_list' %}">My Transactions</a> |
-  <a href="{% url 'budget_list' %}">My Budgets</a>
-  <a href="{% url 'monthly_report' %}?month={{ month }}&year={{ year }}">Monthly Report</a>
-</p>
-<form method="post" action="{% url 'logout' %}">
-  {% csrf_token %}
-  <button type="submit">Logout</button>
-</form>
-=======
 {% extends 'tracker/base.html' %}
->>>>>>> 6988697a44b99a8d024b1749c0347586bb1e8e2d
 
 {% block content %}
 <h1>Dashboard</h1>

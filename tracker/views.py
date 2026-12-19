@@ -88,8 +88,11 @@ def build_dashboard_data(user, month, year):
 def dashboard(request):
     month, year = _month_year(request)
     data = build_dashboard_data(request.user, month, year)
-    return render(request, 'tracker/dashboard.html',
-                  {'data': data, 'month': month, 'year': year})
+    return render(request, 'tracker/dashboard.html', {
+        'data': data, 'month': month, 'year': year,
+        'income': data['income'], 'expenses': data['expenses'],
+        'balance': data['balance'], 'alerts': data['alerts'],
+    })
 
 
 @login_required
